@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "description": "GitHub Action to create a release",
   "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js",
+    "build": "ncc build index.js -o dist --minify --license licenses.txt"
   },
   "repository": {
     "type": "git",
@@ -20,7 +25,10 @@
   },
   "homepage": "https://github.com/JKBeeman92/create-release#readme",
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/github": "^6.0.0"
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.45.0"
   }
 }
